@@ -1,26 +1,28 @@
 # Fitness Activity Clustering using K-Means
 
-## Overview
+## About the Project
 
-This project uses the K-Means clustering algorithm to group individuals based on their daily fitness activity. The aim is to identify different activity patterns using two features: average daily steps and active minutes per day.
+This project applies the K-Means clustering algorithm to group daily fitness activity records based on their activity patterns.
 
-The project covers the basic steps of an unsupervised machine learning workflow, including data exploration, feature scaling, finding the optimal number of clusters using the Elbow Method, and visualising the final clusters.
+The objective is to identify groups of individuals with similar activity levels using two features: average daily steps and active minutes per day.
+
+K-Means is an unsupervised machine learning algorithm, which means it groups data based on similarities without requiring predefined labels.
 
 ## Dataset
 
-The dataset contains 225 synthetic records created for this project.
+The dataset used in this project is `fitness_activity_data.csv`, containing 225 synthetic records created using Python.
 
-**File:** `fitness_activity_data.csv`
+Each record contains the following columns:
 
 | Column | Description |
 |---|---|
 | `participant_id` | Unique identifier for each record |
 | `avg_daily_steps` | Average number of steps taken per day |
-| `active_minutes_per_day` | Number of physically active minutes per day |
+| `active_minutes_per_day` | Number of active minutes per day |
 
-The clustering model uses `avg_daily_steps` and `active_minutes_per_day`. The participant ID is excluded because it does not provide meaningful information about activity patterns.
+The model uses only `avg_daily_steps` and `active_minutes_per_day` for clustering. The participant ID is excluded because it does not represent an activity measurement.
 
-The dataset is synthetic and does not contain real personal or health information.
+**Note:** The dataset is synthetic and was created for this mini-project. It does not contain real personal or health data.
 
 ## Technologies Used
 
@@ -31,85 +33,111 @@ The dataset is synthetic and does not contain real personal or health informatio
 - Scikit-learn
 - Jupyter Notebook
 
-## Project Workflow
+## Methodology
 
-The analysis is performed in `fitness_activity_kmeans.ipynb`.
+The project follows these steps:
 
-1. **Data Loading and Exploration:** Load the CSV using Pandas and examine the records, columns, data types, and summary statistics.
+**1. Data Loading and Exploration**
 
-2. **Initial Visualisation:** Create a scatter plot to understand the relationship between daily steps and active minutes.
+The CSV file is loaded using Pandas. The dataset is examined to understand its dimensions, column types, summary statistics and missing values.
 
-3. **Feature Scaling:** Apply `MinMaxScaler` to bring both numerical features into a common range before clustering.
+**2. Initial Data Visualisation**
 
-4. **Elbow Method:** Run K-Means for values of k ranging from 1 to 10 and calculate the inertia (SSE) for each model.
+A scatter plot is created using average daily steps and active minutes to observe how the records are distributed.
 
-5. **Selecting the Number of Clusters:** Examine the Elbow plot and select k = 3 based on where the decrease in inertia starts to become smaller.
+**3. Feature Scaling**
 
-6. **Building the Final Model:** Fit the K-Means model using `fit_predict()` and assign a cluster label to each record.
+`MinMaxScaler` is used to scale both numerical features to a common range between 0 and 1. This is important because the features have different numerical ranges.
 
-7. **Cluster Visualisation:** Plot the final clusters using different colours, mark their centroids, and include a legend.
+**4. Elbow Method**
 
-8. **Cluster Analysis:** Compare the average activity levels of each group to understand the patterns identified by the model.
+K-Means is run for values of k ranging from 1 to 10. The inertia (sum of squared errors or SSE) is recorded for each value and plotted to identify a suitable number of clusters.
 
-9. **Silhouette Score:** Calculate the silhouette score as an additional way to evaluate the clustering result.
+**5. Selecting the Number of Clusters**
 
-## Choosing the Number of Clusters
+After examining the Elbow plot, k = 3 is selected because the curve begins to flatten around this point, indicating smaller improvements from adding more clusters.
 
-The Elbow Method was used to determine a suitable value of k.
+**6. Building the Final Model**
 
-As the number of clusters increases, the inertia decreases. However, after k = 3, the reduction becomes less significant. Based on the bend in the curve, three clusters were selected for the final model.
+The final K-Means model is trained using `fit_predict()`. The predicted cluster labels are added to the original DataFrame as a new column named `cluster`.
+
+**7. Cluster Visualisation**
+
+The resulting clusters are plotted using different colours. The cluster centroids are also marked on the graph, with a legend to distinguish them.
+
+**8. Cluster Interpretation**
+
+The average steps and active minutes of each cluster are calculated to understand the activity patterns represented by the groups.
+
+**9. Model Evaluation**
+
+The silhouette score is calculated to compare the quality of clustering for different values of k.
+
+## Elbow Method
+
+The Elbow Method helps determine a suitable number of clusters by examining how the inertia changes as k increases.
+
+In this project, the curve begins to flatten around k = 3. Therefore, three clusters are selected for the final model.
 
 ![Elbow Method](elbow_method.png)
 
 ## Clustering Results
 
-The final K-Means model identifies three broad activity groups.
+The final model identifies three broad activity groups.
 
-| Activity Profile | Average Daily Steps | Average Active Minutes | Records |
+| Activity Group | Average Daily Steps | Average Active Minutes | Number of Records |
 |---|---:|---:|---:|
 | Lower Activity | 2,611 | 16.8 | 62 |
 | Moderate Activity | 7,829 | 58.4 | 110 |
 | Higher Activity | 13,325 | 109.4 | 53 |
 
-These groups represent different levels of daily physical activity based on the two selected features.
+The groups can be interpreted as follows:
 
-The cluster numbers generated by K-Means are arbitrary. The profile names above are assigned by looking at the average activity values within each cluster.
+- **Lower Activity:** Records with comparatively fewer daily steps and active minutes.
+- **Moderate Activity:** Records with activity levels between the lower and higher groups.
+- **Higher Activity:** Records with comparatively more daily steps and active minutes.
 
-### Final Cluster Visualisation
+The cluster numbers assigned by K-Means are arbitrary. These descriptions are based on the average feature values of each group.
 
-The following plot shows the three clusters in different colours. The black star markers represent their respective centroids.
+## Final Cluster Visualisation
 
-![Final K-Means Clusters](activity_clusters.png)
+The scatter plot below shows the three clusters in different colours. The black star markers represent the cluster centroids.
+
+![K-Means Activity Clusters](activity_clusters.png)
 
 ## Model Evaluation
 
-The silhouette score for the final model with k = 3 is **0.598**.
+The silhouette score is used as an additional measure to evaluate how well the data points fit within their assigned clusters.
 
-Among the tested values of k from 2 to 10, k = 3 produced the highest silhouette score for this dataset.
+For the selected model with k = 3, the silhouette score is **0.598**.
 
-This provides additional support for the selected number of clusters.
+Among the tested values from k = 2 to k = 10, k = 3 produced the highest silhouette score for this dataset.
+
+This supports the choice of three clusters based on the Elbow Method.
 
 ## How to Run the Project
 
-### 1. Clone the repository
+Follow these steps to run the notebook on your local machine.
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/shaurya13336/fitness-activity-kmeans.git
 ```
 
-### 2. Open the project folder
+**2. Open the project directory**
 
 ```bash
 cd fitness-activity-kmeans
 ```
 
-### 3. Install the required libraries
+**3. Install the required libraries**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Open Jupyter Notebook
+**4. Start Jupyter Notebook**
 
 ```bash
 jupyter notebook
@@ -117,15 +145,15 @@ jupyter notebook
 
 Open `fitness_activity_kmeans.ipynb` and run the cells in order.
 
-**Note:** Keep `fitness_activity_data.csv` in the same folder as the notebook.
+Make sure that `fitness_activity_data.csv` is kept in the same directory as the notebook.
 
-To regenerate the dataset, run:
+To generate the dataset again, run:
 
 ```bash
 python generate_dataset.py
 ```
 
-## Repository Structure
+## Project Structure
 
 ```text
 fitness-activity-kmeans/
@@ -139,14 +167,24 @@ fitness-activity-kmeans/
 └── activity_clusters.png
 ```
 
+## Reproducibility
+
+A fixed random seed (`42`) is used while generating the dataset. The K-Means models also use `random_state=42` and `n_init=10` to make the results reproducible.
+
+Running the dataset generation script recreates the CSV file used by the notebook.
+
 ## Limitations
 
-This project uses a relatively small synthetic dataset created for learning and experimentation. The results may differ when the model is applied to real-world fitness data.
+This project uses a small synthetic dataset created for experimentation and learning. The results may differ when using real-world fitness data.
 
-The clustering is based on only two features, so other factors that influence physical activity are not considered. The results should not be interpreted as health or fitness assessments.
+Only two features are considered for clustering, so other factors that may influence physical activity are not included.
+
+The identified groups should be understood as patterns within this sample and not as medical or fitness recommendations.
 
 ## Conclusion
 
-This project demonstrates how K-Means clustering can be used to identify groups in an unlabelled dataset. By applying feature scaling, the Elbow Method, and cluster visualisation, three broad patterns of daily activity were identified.
+This project demonstrates the use of K-Means clustering for identifying patterns in an unlabelled dataset.
 
-The project provided practical experience with data preprocessing, unsupervised learning, model evaluation, and visualisation using Python.
+By applying feature scaling, the Elbow Method and silhouette score evaluation, three broad activity groups were identified based on average daily steps and active minutes.
+
+The project provided practical experience with data preprocessing, unsupervised machine learning, model evaluation and data visualisation using Python.
