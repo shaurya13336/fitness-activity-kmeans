@@ -159,12 +159,12 @@ python generate_dataset.py
 fitness-activity-kmeans/
 │
 ├── README.md
-├── fitness_activity_kmeans.ipynb
-├── fitness_activity_data.csv
-├── generate_dataset.py
-├── requirements.txt
+├── activity_clusters.png
 ├── elbow_method.png
-└── activity_clusters.png
+├── fitness_activity_data.csv
+├── fitness_activity_kmeans.ipynb
+├── generate_dataset.py
+└── requirements.txt
 ```
 
 ## Reproducibility
